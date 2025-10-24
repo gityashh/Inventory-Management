@@ -80,7 +80,7 @@ const RegisterPage = () => {
                 onChange={handleChange}
               >
                 <option value="CUSTOMER">Customer</option>
-                {/* <option value="ADMIN">Admin</option> */}
+                <option value="ADMIN">Admin</option>
               </Form.Select>
             </Form.Group>
 

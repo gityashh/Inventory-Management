@@ -138,16 +138,16 @@ const DeviceManagement = () => {
 
   return (
     <Container>
-      <h1 className="mb-4">Device Management</h1>
+      <h1 className="mb-4">Product Management</h1>
       <Row>
         <Col md={8}>
           <Card>
-            <Card.Header as="h5">All Devices</Card.Header>
+            <Card.Header as="h5">All Products</Card.Header>
             <Card.Body>
               <InputGroup className="mb-3">
                 <InputGroup.Text>🔍</InputGroup.Text>
                 <Form.Control
-                  placeholder="Search by device name..."
+                  placeholder="Search by product name..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                 />
@@ -176,7 +176,7 @@ const DeviceManagement = () => {
         </Col>
         <Col md={4}>
           <Card>
-            <Card.Header as="h5">Create New Device</Card.Header>
+            <Card.Header as="h5">Create New Product</Card.Header>
             <Card.Body>
               <CreateDeviceForm onSubmit={handleCreateDevice} />
             </Card.Body>

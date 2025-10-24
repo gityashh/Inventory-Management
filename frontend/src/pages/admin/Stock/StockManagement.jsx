@@ -12,6 +12,8 @@ import {
 } from "react-bootstrap";
 import "./StockManagement.css"; 
 import { getAllStock, updateStock } from "../../../api/stockService";
+import { TiHeartFullOutline, TiStopwatch } from "react-icons/ti";
+import { GiStockpiles } from "react-icons/gi";
 
 
 const StockManagement = () => {
@@ -81,7 +83,7 @@ const StockManagement = () => {
     <Container className="stock-management-container">
       <h1 className="page-title">📦 Stock Management</h1>
       <p className="page-subtitle">
-        Monitor and update device inventory levels with ease.
+        Monitor and update product inventory levels with ease.
       </p>
 
       <Card className="custom-card">
@@ -100,8 +102,8 @@ const StockManagement = () => {
               <thead>
                 <tr>
                   <th>Stock ID</th>
-                  <th>Device Name</th>
-                  <th>Device ID</th>
+                  <th>Product Name</th>
+                  <th>Product ID</th>
                   <th>Quantity</th>
                   <th>Last Updated</th>
                   <th>Actions</th>
@@ -113,7 +115,7 @@ const StockManagement = () => {
                     <td>{item.stockId}</td>
                     <td>{item.deviceName}</td>
                     <td>{item.deviceId}</td>
-                    <td>{item.quantity}</td>
+                    <td>{item.quantity} {item.quantity < 50 ? <TiStopwatch color="red"/> : item.quantity > 200 ? <GiStockpiles color="red"/> : <TiHeartFullOutline color="green"/>}</td>
                     <td>{new Date(item.updatedAt).toLocaleString("en-IN")}</td>
                     <td>
                       <Button
